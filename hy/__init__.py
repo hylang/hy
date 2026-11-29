@@ -41,6 +41,7 @@ _jit_imports = dict(
     mangle="hy.reader",
     unmangle="hy.reader",
     eval=["hy.compiler", "hy_eval_user"],
+    expansion_active="hy.expansion",
     repr=["hy.core.hy_repr", "hy_repr"],
     repr_register=["hy.core.hy_repr", "hy_repr_register"],
     gensym="hy.core.util",

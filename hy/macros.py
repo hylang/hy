@@ -10,6 +10,7 @@ from ast import AST
 from funcparserlib.parser import NoParseError
 
 import hy.compiler
+from hy.expansion import _expansion_context
 from hy.compat import PY3_11
 from hy.errors import (
     HyLanguageError,
@@ -400,14 +401,15 @@ def macroexpand(tree, module, compiler=None, once=False, result_ok=True):
         with MacroExceptions(module, tree, compiler):
             if compiler:
                 compiler.this = tree
-            obj = m(
-                # If the macro's first parameter is named
-                # `_hy_compiler`, pass in the current compiler object
-                # in its place.
-                *([compiler]
-                    if m.__code__.co_varnames[:1] == ('_hy_compiler',)
-                    else []),
-                *map(as_model, tree[1:]))
+            with _expansion_context():
+                obj = m(
+                    # If the macro's first parameter is named
+                    # `_hy_compiler`, pass in the current compiler object
+                    # in its place.
+                    *([compiler]
+                        if m.__code__.co_varnames[:1] == ('_hy_compiler',)
+                        else []),
+                    *map(as_model, tree[1:]))
             if isinstance(obj, (hy.compiler.Result, AST)):
                 return obj if result_ok else tree
 

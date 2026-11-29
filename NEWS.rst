@@ -5,6 +5,14 @@ Hy is `semantically versioned <https://semver.org/>`__ since 1.0.0.
 Unreleased
 ======================================================================
 
+New Features
+------------------------------
+- Added `hy.extra.coverage`, an optional coverage.py plugin that makes Hy
+  coverage independent of pycache state, reports branch coverage, and excludes
+  lines that only run during macro expansion. Enable it with
+  `plugins = hy.extra.coverage`. coverage.py itself is only needed when the
+  plugin is enabled.
+
 Bug Fixes
 ------------------------------
 - `multiprocessing` should now work properly with the start methods

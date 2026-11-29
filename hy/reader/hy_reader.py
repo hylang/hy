@@ -6,6 +6,7 @@ from contextlib import contextmanager, nullcontext
 from itertools import islice
 
 import hy
+from hy.expansion import _expansion_context
 from hy.models import (
     Bytes,
     Complex,
@@ -377,7 +378,8 @@ class HyReader(Reader):
         # try dispatching tagged ident
         ident = self.read_ident() or self.getc()
         if ident in self.reader_macros:
-            tree = self.reader_macros[ident](self, ident)
+            with _expansion_context():
+                tree = self.reader_macros[ident](self, ident)
             return as_model(tree) if tree is not None else None
 
         raise LexException.from_reader(
